@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+sqlalchemy
+pydantic
+pydantic-settings
+PyJWT
+passlib
+bcrypt
+python-multipart

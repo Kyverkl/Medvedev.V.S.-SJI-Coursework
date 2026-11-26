@@ -1,0 +1,12 @@
+[project]
+name = "sji-medvedevvs"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "bcrypt>=5.0.0",
+    "fastapi>=0.165.0",
+    "myapplication>=0.1.0",
+    "pydantic-settings>=2.16.3",
+    "pyjwt>=2.15.1",
+    "sqlalchemy>=2.1.9",
+]

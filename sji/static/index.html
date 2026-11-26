@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>СЖИ — журнал инцидентов</title>
+  <link rel="stylesheet" href="/style.css?v=5">
+</head>
+<body>
+  <main>
+    <section id="view-login" data-view="login">
+      <h1>СЖИ</h1>
+      <p>Система журналирования инцидентов</p>
+      <form id="login-form">
+        <div id="login-error" class="error" hidden></div>
+        <label>Логин</label>
+        <input name="login" required>
+        <label>Пароль</label>
+        <input name="password" type="password" required>
+        <p><button class="primary">Войти</button></p>
+      </form>
+    </section>
+
+    <header id="shell" class="top" hidden>
+      <div>
+        <h1>СЖИ</h1>
+        <div id="who"></div>
+      </div>
+      <div class="row">
+        <button class="ghost" id="nav-journal" type="button">Журнал</button>
+        <button class="primary" id="nav-new" type="button">Регистрация инцидента</button>
+        <button class="ghost" id="nav-report" type="button">Отчёт</button>
+        <button id="nav-exit" type="button">Выход</button>
+      </div>
+    </header>
+
+    <section id="view-journal" data-view="journal" hidden>
+      <h2>Журнал инцидентов</h2>
+      <div class="panel">
+        <div class="row">
+          <div>
+            <label>Статус</label>
+            <select id="f-status">
+              <option value="">Все</option>
+              <option value="NEW">Новый</option>
+              <option value="IN_PROGRESS">В работе</option>
+              <option value="RESOLVED">Устранён</option>
+              <option value="CLOSED">Закрыт</option>
+            </select>
+          </div>
+          <div>
+            <label>Тип</label>
+            <select id="f-type">
+              <option value="">Все</option>
+              <option value="SAFETY">Безопасность</option>
+              <option value="TECHNICAL">Технический</option>
+              <option value="ORGANIZATIONAL">Организационный</option>
+              <option value="OTHER">Прочий</option>
+            </select>
+          </div>
+          <div>
+            <label>С</label>
+            <input id="f-from" type="date">
+          </div>
+          <div>
+            <label>По</label>
+            <input id="f-to" type="date">
+          </div>
+          <button id="f-go" type="button">Показать</button>
+        </div>
+      </div>
+      <div id="journal-error" class="error" hidden></div>
+      <table>
+        <thead>
+          <tr>
+            <th>Дата</th>
+            <th>Место</th>
+            <th>Тип</th>
+            <th>Статус</th>
+            <th>Ответственный</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+
+    <section id="view-card" data-view="card" hidden>
+      <h2 id="card-title"></h2>
+      <p><button type="button" class="ghost" id="card-delete" hidden>Удалить инцидент</button></p>
+      <div class="card">
+        <p><b>Когда произошло:</b> <span id="card-date"></span></p>
+        <p><b>Где:</b> <span id="card-place"></span></p>
+        <p><b>Тип:</b> <span id="card-type" class="tag"></span></p>
+        <p><b>Статус:</b> <span id="card-status" class="tag"></span></p>
+        <p><b>Ответственный:</b> <span id="card-person"></span></p>
+        <p><b>Обстоятельства:</b> <span id="card-text"></span></p>
+        <p><b>Вложения:</b></p>
+        <ul id="card-files"></ul>
+      </div>
+      <form id="edit-form" hidden>
+        <h2>Исправить сведения</h2>
+        <label>Место</label>
+        <input name="place" required>
+        <label>Обстоятельства</label>
+        <textarea name="description" required></textarea>
+        <label>Ответственный</label>
+        <select name="responsible_id" id="edit-responsible"></select>
+        <p><button type="submit">Сохранить сведения</button></p>
+      </form>
+      <h2>История</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Когда</th>
+            <th>Статус</th>
+            <th>Кто изменил</th>
+            <th>Комментарий</th>
+          </tr>
+        </thead>
+        <tbody id="history-rows"></tbody>
+      </table>
+      <form id="file-form">
+        <label>Вложение (PDF, JPEG или PNG, до 10 МБ)</label>
+        <input name="file" type="file" accept=".pdf,.jpg,.jpeg,.png" required>
+        <p><button type="submit">Прикрепить</button></p>
+      </form>
+      <form id="status-form">
+        <label>Новый статус</label>
+        <select name="status">
+          <option value="NEW">Новый</option>
+          <option value="IN_PROGRESS">В работе</option>
+          <option value="RESOLVED">Устранён</option>
+          <option value="CLOSED">Закрыт</option>
+        </select>
+        <label>Комментарий</label>
+        <input name="comment">
+        <p><button type="submit">Сохранить статус</button></p>
+        <div id="card-error" class="error" hidden></div>
+      </form>
+    </section>
+
+    <section id="view-form" data-view="form" hidden>
+      <h2>Регистрация инцидента</h2>
+      <form id="create-form">
+        <div id="form-error" class="error" hidden></div>
+        <label>Дата и время происшествия</label>
+        <input name="incident_date" type="datetime-local" required>
+        <label>Место</label>
+        <input name="place" required>
+        <label>Тип</label>
+        <select name="type">
+          <option value="SAFETY">Безопасность</option>
+          <option value="TECHNICAL">Технический</option>
+          <option value="ORGANIZATIONAL">Организационный</option>
+          <option value="OTHER">Прочий</option>
+        </select>
+        <label>Обстоятельства</label>
+        <textarea name="description" required></textarea>
+        <label>Ответственный</label>
+        <select name="responsible_id" id="responsible-id"></select>
+        <p><button class="primary" type="submit">Записать в журнал</button></p>
+      </form>
+    </section>
+
+    <section id="view-report" data-view="report" hidden>
+      <h2>Отчёт</h2>
+      <form id="report-form">
+        <div class="row">
+          <div>
+            <label>С</label>
+            <input name="from" type="date">
+          </div>
+          <div>
+            <label>По</label>
+            <input name="to" type="date">
+          </div>
+          <button class="primary" type="submit">Скачать отчёт</button>
+        </div>
+        <div id="report-error" class="error" hidden></div>
+      </form>
+    </section>
+  </main>
+  <script src="/app.js?v=7"></script>
+</body>
+</html>
